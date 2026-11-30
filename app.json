@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "TravelJournal",
+    "slug": "travel-journal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "scheme": "traveljournal",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.traveljournal.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "TravelJournal uses your location to geo-tag photos and plot trip routes, even offline.",
+        "NSCameraUsageDescription": "TravelJournal uses the camera to capture trip photos.",
+        "NSPhotoLibraryUsageDescription": "TravelJournal reads photos (and their GPS data) you choose to add to a trip.",
+        "UIBackgroundModes": [
+          "fetch",
+          "processing"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.traveljournal.app",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_MEDIA_IMAGES",
+        "ACCESS_MEDIA_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F6F1E7"
+      }
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-background-task",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "TravelJournal uses your location to geo-tag photos and plot trip routes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "TravelJournal reads photos (and their GPS data) you add to a trip.",
+          "cameraPermission": "TravelJournal uses the camera to capture trip photos."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#C8553D"
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": ""
+    },
+    "icon": "./assets/icon.png"
+  }
+}

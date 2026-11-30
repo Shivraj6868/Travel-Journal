@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # tests use Node's built-in SQLite (node:sqlite, Node >= 22.13)
+          cache: npm
+      # Switch to `npm ci` once package-lock.json is committed.
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm run test:ci # fails if coverage drops below the thresholds in jest.config.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage/
